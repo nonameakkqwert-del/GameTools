@@ -41,6 +41,11 @@ jobs:
       - name: Verify installable APK signature
         run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "${{ matrix.project }}.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump permissions "${{ matrix.project }}.apk" > permissions.txt
+          if grep -Eq 'android.permission.(INTERNET|ACCESS_NETWORK_STATE)' permissions.txt; then
+            echo "Unexpected network permission in packaged manifest" >&2
+            exit 1
+          fi
           sha256sum "${{ matrix.project }}.apk"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

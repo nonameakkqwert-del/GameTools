@@ -3,7 +3,7 @@
 set -euo pipefail
 fixture=$(realpath "${1:?fixture ZIP required}")
 android=$(realpath "${2:?Android SDK android.jar required}")
-onnx=$(realpath "${3:?desktop onnxruntime 1.20.0 JAR required}")
+onnx=$(realpath "${3:?desktop onnxruntime 1.32.0 JAR required}")
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

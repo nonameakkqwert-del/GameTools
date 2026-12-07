@@ -2,7 +2,7 @@ name: Build both Android APKs
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, qa/pool-android-smoke]
 permissions:
   contents: read
 jobs:

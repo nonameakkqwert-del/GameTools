@@ -3,8 +3,11 @@ package io.pooloverlay.app;
 /** Experimental detector for a thin, light, neutral guide ray from a manually marked cue ball. */
 final class LineFinder {
     static final class Result {
-        final double angle,score;
-        Result(double angle,double score){this.angle=angle;this.score=score;}
+        final double angle,score,markerX,markerY;
+        Result(double angle,double score){this(angle,score,Double.NaN,Double.NaN);}
+        Result(double angle,double score,double markerX,double markerY){
+            this.angle=angle;this.score=score;this.markerX=markerX;this.markerY=markerY;
+        }
     }
     private static final int ANGLES=180;
     private static final double[] DX=new double[ANGLES],DY=new double[ANGLES];
